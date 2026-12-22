@@ -32,63 +32,57 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
-  overflow-x: hidden;
-}
+  overflow_x: hidden;
 
-
+  
 body::before {
-  content: "";
+  content: "010101 101100 011010 110101 001101 101010 010011 110010";
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(56,213,255,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56,213,255,.045) 1px, transparent 1px);
-  background-size: 45px 45px;
-  animation: gridMove 20s linear infinite;
-  pointer-events: none;
   z-index: -2;
+  pointer-events: none;
+  color: rgba(56, 213, 255, 0.13);
+  font-family: monospace;
+  font-size: 17px;
+  line-height: 2.5;
+  letter-spacing: 12px;
+  word-spacing: 18px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 10, 25, 0.2),
+      rgba(3, 10, 25, 0.85)
+    );
+  animation: matrixFall 12s linear infinite;
 }
 
 body::after {
   content: "";
   position: fixed;
-  width: 550px;
-  height: 550px;
-  top: 5%;
-  right: -180px;
-  background: radial-gradient(
-    circle,
-    rgba(0,132,255,.20),
-    rgba(56,213,255,.08) 40%,
-    transparent 70%
-  );
-  filter: blur(65px);
-  border-radius: 50%;
-  pointer-events: none;
+  inset: 0;
   z-index: -1;
-  animation: glowMove 10s ease-in-out infinite alternate;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 20%,
+      rgba(2, 8, 20, 0.65) 100%
+    );
 }
 
-@keyframes gridMove {
+@keyframes matrixFall {
   from {
     background-position: 0 0;
+    transform: translateY(-15px);
   }
   to {
-    background-position: 45px 45px;
+    background-position: 0 500px;
+    transform: translateY(15px);
   }
 }
 
-@keyframes glowMove {
-  0% {
-    transform: translate(-80px, 0);
-  }
-  50% {
-    transform: translate(-250px, 180px);
-  }
-  100% {
-    transform: translate(-100px, 350px);
-  }
-}
 
 
 /* NAVBAR */
