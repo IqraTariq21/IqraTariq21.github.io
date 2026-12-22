@@ -5,9 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Iqra Tariq | Cybersecurity Portfolio</title>
+<title>Iqra Tariq | IQRA.SEC</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700&display=swap');
+
+:root {
+  --bg: #050b16;
+  --panel: #0b1729;
+  --cyan: #38d5ff;
+  --blue: #397bff;
+  --text: #edf6ff;
+  --muted: #9aadc4;
+  --border: rgba(56,213,255,.18);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -16,101 +28,225 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #080f1c;
-  color: #e8f1ff;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.7;
+  overflow-x: hidden;
 }
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56,213,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,213,255,.045) 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: gridMove 20s linear infinite;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 550px;
+  height: 550px;
+  top: 5%;
+  right: -180px;
+  background: radial-gradient(
+    circle,
+    rgba(0,132,255,.20),
+    rgba(56,213,255,.08) 40%,
+    transparent 70%
+  );
+  filter: blur(65px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 45px 45px;
+  }
+}
+
+@keyframes glowMove {
+  0% {
+    transform: translate(-80px, 0);
+  }
+  50% {
+    transform: translate(-250px, 180px);
+  }
+  100% {
+    transform: translate(-100px, 350px);
+  }
+}
+
+
+/* NAVBAR */
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 9%;
-  background: #0c1728;
-  border-bottom: 1px solid #1d3550;
+  padding: 18px 9%;
+  background: rgba(5,11,22,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
+  z-index: 100;
 }
 
 .logo {
-  color: #38bdf8;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--cyan);
   font-size: 23px;
-  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(56,213,255,.5);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
 }
 
 nav a {
-  color: #d2e3f5;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
+  color: #c3d3e8;
+  font-size: 13px;
+  transition: .3s;
 }
 
 nav a:hover {
-  color: #38bdf8;
+  color: var(--cyan);
 }
 
+/* HERO */
+
 .hero {
+  min-height: 620px;
   padding: 110px 10%;
-  min-height: 490px;
   display: flex;
   align-items: center;
+  position: relative;
 }
 
 .hero-content {
-  max-width: 750px;
+  max-width: 780px;
+  animation: appear 1s ease;
 }
 
 .tag {
-  color: #38bdf8;
+  display: inline-block;
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  background: rgba(56,213,255,.07);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 11px;
   letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: bold;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-  font-size: 55px;
-  margin: 15px 0;
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -2px;
 }
 
 .hero h1 span {
-  color: #38bdf8;
+  background: linear-gradient(90deg, #38d5ff, #6487ff);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .hero h2 {
-  font-size: 22px;
-  color: #a9c6e3;
-  margin-bottom: 18px;
+  color: #b4d5f5;
+  font-size: 21px;
+  margin-bottom: 20px;
+  font-weight: 500;
 }
 
-p {
-  color: #b4c5d9;
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
 }
 
 .btn {
   display: inline-block;
-  margin-top: 25px;
-  padding: 12px 25px;
-  background: #0284c7;
+  padding: 12px 23px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
   color: white;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: 0.3s;
+  background: linear-gradient(100deg, #087fce, #315eea);
+  border: 1px solid transparent;
+  transition: .3s;
+  box-shadow: 0 5px 25px rgba(26,115,230,.2);
 }
 
 .btn:hover {
-  background: #0ea5e9;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(56,213,255,.3);
 }
 
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  box-shadow: none;
+}
+
+/* SECTIONS */
+
 section {
-  padding: 75px 10%;
+  padding: 85px 10%;
+  scroll-margin-top: 75px;
+}
+
+.section-label {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
 .section-title {
-  font-size: 30px;
-  color: #38bdf8;
-  margin-bottom: 25px;
+  font-size: 32px;
+  margin-bottom: 35px;
+  letter-spacing: -.7px;
 }
+
+.section-title span {
+  color: var(--cyan);
+}
+
+.info {
+  background: rgba(11,23,41,.72);
+  border-top: 1px solid rgba(56,213,255,.07);
+  border-bottom: 1px solid rgba(56,213,255,.07);
+}
+
+/* CARDS */
 
 .cards {
   display: grid;
@@ -119,77 +255,175 @@ section {
 }
 
 .card {
-  background: #101e31;
-  border: 1px solid #1c3854;
-  border-radius: 10px;
-  padding: 25px;
-  transition: 0.3s;
+  background: linear-gradient(145deg,
+    rgba(17,36,61,.88),
+    rgba(8,20,36,.9));
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 27px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: -65px;
+  right: -55px;
+  background: rgba(56,213,255,.12);
+  filter: blur(35px);
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  border-color: #38bdf8;
+  transform: translateY(-7px);
+  border-color: rgba(56,213,255,.65);
+  box-shadow: 0 12px 35px rgba(0,120,255,.12);
 }
 
 .card h3 {
-  color: #7dd3fc;
-  margin-bottom: 12px;
+  color: #7de2ff;
+  font-size: 17px;
+  margin-bottom: 13px;
 }
 
-.info {
-  background: #0c1728;
+.card p {
+  color: var(--muted);
+  font-size: 14px;
 }
+
+.card-number {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+/* SKILLS */
 
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .skill {
-  background: #112b43;
-  color: #7dd3fc;
-  padding: 9px 17px;
-  border-radius: 5px;
-  border: 1px solid #245071;
+  color: #a9eaff;
+  background: rgba(20,85,125,.25);
+  border: 1px solid rgba(56,213,255,.23);
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: .3s;
 }
 
-.contact a {
-  color: #38bdf8;
-  text-decoration: none;
+.skill:hover {
+  background: rgba(56,213,255,.15);
+  border-color: var(--cyan);
 }
+
+/* STATUS */
+
+.status {
+  display: inline-block;
+  color: var(--cyan) !important;
+  background: rgba(56,213,255,.08);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-top: 17px;
+  font-size: 11px !important;
+}
+
+/* CONTACT */
+
+.contact-intro {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.contact-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: white;
+}
+
+/* FOOTER */
 
 footer {
   text-align: center;
-  padding: 25px;
-  background: #0c1728;
-  color: #91a9c2;
-  border-top: 1px solid #1d3550;
+  padding: 28px 15px;
+  background: #070f1d;
+  border-top: 1px solid var(--border);
+  color: #8299b5;
+  font-size: 13px;
 }
 
-@media(max-width:650px) {
+footer span {
+  color: var(--cyan);
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
   header {
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
+    padding: 16px 5%;
   }
 
   nav {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 13px;
   }
 
   nav a {
-    margin: 0;
+    font-size: 12px;
   }
 
-  .hero h1 {
-    font-size: 39px;
+  .hero {
+    padding: 85px 7%;
+    min-height: 520px;
   }
 
   .hero h2 {
     font-size: 18px;
+  }
+
+  section {
+    padding: 65px 7%;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -204,12 +438,14 @@ footer {
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
+    <a href="#interests">Interests</a>
     <a href="#certifications">Courses</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
+<!-- HERO -->
 
 <div class="hero" id="home">
   <div class="hero-content">
@@ -227,24 +463,25 @@ footer {
       through Cisco Networking Academy and continuous learning.
     </p>
 
-    <a href="#projects" class="btn">View My Projects</a>
-
-    <a href="#contact" class="btn"
-       style="margin-left:10px; background:#112b43;
-       border:1px solid #38bdf8;">
-       Contact Me
-    </a>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">Explore My Work →</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
 
   </div>
 </div>
 
+<!-- ABOUT -->
+
 <section id="about" class="info">
 
-  <h2 class="section-title">About Me</h2>
+  <div class="section-label">GET TO KNOW ME</div>
+  <h2 class="section-title">About <span>Me</span></h2>
 
   <div class="cards">
 
     <div class="card">
+      <div class="card-number">01 / INTRODUCTION</div>
       <h3>Who I Am</h3>
       <p>
         I am Iqra Tariq, a BSIT 4th semester student
@@ -255,6 +492,7 @@ footer {
     </div>
 
     <div class="card">
+      <div class="card-number">02 / LEARNING</div>
       <h3>My Learning Journey</h3>
       <p>
         Currently learning through Cisco Networking Academy
@@ -264,6 +502,7 @@ footer {
     </div>
 
     <div class="card">
+      <div class="card-number">03 / FUTURE</div>
       <h3>My Career Goal</h3>
       <p>
         My goal is to strengthen my technical knowledge,
@@ -276,15 +515,18 @@ footer {
 
 </section>
 
+<!-- SKILLS -->
 
-<section id="skills" class="info">
+<section id="skills">
 
-  <h2 class="section-title">Technical Skills & Knowledge</h2>
+  <div class="section-label">WHAT I'M LEARNING</div>
+  <h2 class="section-title">Technical Skills <span>& Knowledge</span></h2>
 
   <div class="cards">
 
     <div class="card">
-      <h3>01. Networking</h3>
+      <div class="card-number">01 / NETWORKING</div>
+      <h3>Networking</h3>
       <div class="skills">
         <span class="skill">OSI Model</span>
         <span class="skill">TCP/IP</span>
@@ -295,7 +537,8 @@ footer {
     </div>
 
     <div class="card">
-      <h3>02. Cybersecurity</h3>
+      <div class="card-number">02 / SECURITY</div>
+      <h3>Cybersecurity</h3>
       <div class="skills">
         <span class="skill">Cybersecurity Fundamentals</span>
         <span class="skill">Network Security</span>
@@ -304,7 +547,8 @@ footer {
     </div>
 
     <div class="card">
-      <h3>03. Security Operations</h3>
+      <div class="card-number">03 / OPERATIONS</div>
+      <h3>Security Operations</h3>
       <div class="skills">
         <span class="skill">Security Monitoring Concepts</span>
         <span class="skill">Threat Detection Concepts</span>
@@ -314,15 +558,23 @@ footer {
 
   </div>
 
+  <p style="margin-top:20px; font-size:12px; color:#819ab5;">
+    These skills represent my theoretical knowledge and current learning.
+  </p>
+
 </section>
+
+<!-- CAREER INTERESTS -->
 
 <section class="info" id="interests">
 
-  <h2 class="section-title">Career Interests</h2>
+  <div class="section-label">MY DIRECTION</div>
+  <h2 class="section-title">Career <span>Interests</span></h2>
 
   <div class="cards">
 
     <div class="card">
+      <div class="card-number">01 / NETWORK DEFENSE</div>
       <h3>Network Security</h3>
       <p>
         Interested in network protection,
@@ -331,6 +583,7 @@ footer {
     </div>
 
     <div class="card">
+      <div class="card-number">02 / SECURITY OPERATIONS</div>
       <h3>SOC Analyst</h3>
       <p>
         Interested in security monitoring,
@@ -342,32 +595,37 @@ footer {
 
 </section>
 
+<!-- COURSES -->
+
 <section id="certifications">
 
-  <h2 class="section-title">Courses & Certifications</h2>
+  <div class="section-label">MY EDUCATION</div>
+  <h2 class="section-title">Courses & <span>Certifications</span></h2>
 
   <div class="cards">
 
     <div class="card">
-      <h3>Cisco Networking Academy</h3>
-
-      <p>Junior Cybersecurity Analyst</p>
-
-      <p style="color:#38bdf8; margin-top:12px;">
-        Currently In Progress
+      <div class="card-number">CISCO NETWORKING ACADEMY</div>
+      <h3>Junior Cybersecurity Analyst</h3>
+      <p>
+        Developing knowledge of cybersecurity,
+        networking and security operations.
       </p>
+      <p class="status">● Currently In Progress</p>
     </div>
 
   </div>
 
 </section>
 
+<!-- PROJECTS -->
 
 <section class="info" id="projects">
 
-  <h2 class="section-title">My Projects & Learning Journey</h2>
+  <div class="section-label">MY DEVELOPMENT</div>
+  <h2 class="section-title">Projects & <span>Learning Journey</span></h2>
 
-  <p style="margin-bottom:25px;">
+  <p style="color:#9aadc4; margin-bottom:28px;">
     Exploring cybersecurity through continuous learning
     and practical skill development.
   </p>
@@ -375,69 +633,79 @@ footer {
   <div class="cards">
 
     <div class="card">
-      <h3>01. Network Security Lab</h3>
+      <div class="card-number">PROJECT 01</div>
+      <h3>Network Security Lab</h3>
       <p>
         Learning network fundamentals, IP addressing,
         network protocols and secure communication.
       </p>
-      <p style="color:#38bdf8; margin-top:15px;">
-        Status: Planned
-      </p>
+      <p class="status">● Planned</p>
     </div>
 
     <div class="card">
-      <h3>02. SOC Analyst Learning</h3>
+      <div class="card-number">PROJECT 02</div>
+      <h3>SOC Analyst Learning</h3>
       <p>
         Exploring security monitoring, threat detection,
         security alerts and incident response concepts.
       </p>
-      <p style="color:#38bdf8; margin-top:15px;">
-        Status: Learning
-      </p>
+      <p class="status">● Learning</p>
     </div>
 
     <div class="card">
-      <h3>03. Cybersecurity Fundamentals</h3>
+      <div class="card-number">PROJECT 03</div>
+      <h3>Cybersecurity Fundamentals</h3>
       <p>
         Developing knowledge of cybersecurity principles,
         common threats and digital protection.
       </p>
-      <p style="color:#38bdf8; margin-top:15px;">
-        Status: Learning
-      </p>
+      <p class="status">● Learning</p>
     </div>
 
   </div>
 
 </section>
 
-<section id="contact" class="contact">
+<!-- CONTACT -->
 
-  <h2 class="section-title">Get In Touch</h2>
+<section id="contact">
 
-  <p>
-    Interested in connecting or discussing
-    cybersecurity and networking opportunities?
+  <div class="section-label">GET IN TOUCH</div>
+  <h2 class="section-title">Let's <span>Connect</span></h2>
+
+  <p class="contact-intro">
+    I'm interested in learning, networking and connecting
+    with people in the cybersecurity field.
   </p>
 
-  <p style="margin-top:15px;">
-    Email:
-    <a href="mailto:iqrafatima1421@gmail.com">
-      iqrafatima1421@gmail.com
-    </a>
-  </p>
+  <div class="cards">
 
-  <p style="margin-top:10px;">
-    GitHub:
-    <a href="https://github.com/IqraTariq21">
-      github.com/IqraTariq21
-    </a>
-  </p>
+    <div class="card">
+      <div class="card-number">EMAIL</div>
+      <h3>Let's Talk</h3>
+      <p>Feel free to reach out through email.</p>
+
+      <a href="mailto:iqrafatima1421@gmail.com"
+         class="btn contact-link">Send Email →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-number">GITHUB</div>
+      <h3>Explore My GitHub</h3>
+      <p>Visit my profile and explore my learning journey.</p>
+
+      <a href="https://github.com/IqraTariq21"
+         target="_blank" rel="noopener noreferrer"
+         class="btn btn-outline contact-link">Visit GitHub →</a>
+    </div>
+
+  </div>
 
 </section>
 
 <footer>
-  © 2026 Iqra Tariq | Cybersecurity Portfolio
+  <p>Designed & Built by <span>Iqra Tariq</span></p>
+  <p style="margin-top:5px;">© 2026 IQRA.SEC | Cybersecurity Portfolio</p>
 </footer>
 
 </body>
